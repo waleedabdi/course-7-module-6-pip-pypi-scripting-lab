@@ -137,11 +137,19 @@ pip freeze > requirements.txt
 
 ## Automation CLI
 
-Install dependencies and run the script:
+Create an isolated virtual environment, install dependencies, and run the script:
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python lib/generate_log.py
+```
+
+Regenerate the reproducible dependency snapshot after installing packages:
+
+```bash
+python -m pip freeze > requirements.txt
 ```
 
 Use `--url` to fetch a JSON object from a different endpoint:
