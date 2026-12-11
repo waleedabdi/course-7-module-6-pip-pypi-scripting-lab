@@ -135,6 +135,23 @@ pip freeze > requirements.txt
 
 ---
 
+## Automation CLI
+
+Install dependencies and run the script:
+
+```bash
+pip install -r requirements.txt
+python lib/generate_log.py
+```
+
+Use `--url` to fetch a JSON object from a different endpoint:
+
+```bash
+python lib/generate_log.py --url https://jsonplaceholder.typicode.com/posts/1
+```
+
+The script writes the returned post title to `log_<YYYYMMDD>.txt`.
+
 ## Conclusion
 
 After completing this lab, you will:

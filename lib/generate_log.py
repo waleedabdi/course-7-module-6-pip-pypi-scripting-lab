@@ -1,19 +1,52 @@
+import argparse
 from datetime import datetime
-import os
+
+import requests
+
 
 def generate_log(data):
-    # TODO: Implement log generation logic
+    """Write a list of log entries to today's dated log file."""
+    if not isinstance(data, list):
+        raise ValueError("Log data must be a list")
 
-    # STEP 1: Validate input
-    # Hint: Check if data is a list
+    filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
+    with open(filename, "w") as file:
+        for entry in data:
+            file.write(f"{entry}\n")
 
-    # STEP 2: Generate a filename with today's date (e.g., "log_20250408.txt")
-    # Hint: Use datetime.now().strftime("%Y%m%d")
+    print(f"Log written to {filename}")
+    return filename
 
-    # STEP 3: Write the log entries to a file using File I/O
-    # Use a with open() block and write each line from the data list
-    # Example: file.write(f"{entry}\n")
 
-    # STEP 4: Print a confirmation message with the filename
+def fetch_data(url="https://jsonplaceholder.typicode.com/posts/1"):
+    """Fetch a JSON object from a URL using requests."""
+    try:
+        response = requests.get(url, timeout=10)
+        if response.status_code == 200:
+            return response.json()
+    except (requests.RequestException, ValueError):
+        return {}
+    return {}
 
-    pass
+
+def build_parser():
+    parser = argparse.ArgumentParser(description="Fetch data and write it to a dated log file")
+    parser.add_argument(
+        "--url",
+        default="https://jsonplaceholder.typicode.com/posts/1",
+        help="JSON endpoint to fetch",
+    )
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    data = fetch_data(args.url)
+    title = data.get("title", "No title found")
+    print("Fetched Post Title:", title)
+    generate_log([title])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
